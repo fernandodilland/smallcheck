@@ -5,6 +5,9 @@ use std::collections::HashSet;
 use std::num::NonZero;
 use std::sync::atomic::{AtomicU64, Ordering::Relaxed};
 
+/// This file as the compiler names it: with `\` on Windows.
+const FILE: &str = file!();
+
 type Property<'a> = &'a (dyn Fn(&mut Gen) + Sync);
 
 fn ignore<T>(_: T) {}
@@ -161,9 +164,9 @@ fn the_report_shows_the_limits() {
         report.to_string(),
         format!(
             "every case within these limits passed: 2,560 cases\n  \
-             tests/verdicts.rs:{0}: lists of 0 to 2\n  \
-             tests/verdicts.rs:{0}: i8 from -1 to 1\n  \
-             tests/verdicts.rs:{1}: 768 cases skipped",
+             {FILE}:{0}: lists of 0 to 2\n  \
+             {FILE}:{0}: i8 from -1 to 1\n  \
+             {FILE}:{1}: 768 cases skipped",
             line + 1,
             line + 4
         )
@@ -230,22 +233,15 @@ fn the_smallest_counterexample_and_its_values() {
     assert_eq!(
         found.values(),
         [
-            (format!("tests/verdicts.rs:{line}"), "3".to_owned()),
-            (
-                format!("tests/verdicts.rs:{}", line + 1),
-                "[\"x\", \"y\"]".to_owned()
-            )
+            (format!("{FILE}:{line}"), "3".to_owned()),
+            (format!("{FILE}:{}", line + 1), "[\"x\", \"y\"]".to_owned())
         ]
     );
-    assert!(
-        found
-            .message()
-            .starts_with("panicked at tests/verdicts.rs:")
-    );
+    assert!(found.message().starts_with(&format!("panicked at {FILE}:")));
     assert!(found.message().ends_with("message 3"));
     assert_eq!(found.replay(), "3.2.0.1");
     let text = found.to_string();
-    assert!(text.starts_with("this is the smallest case that fails:\n  tests/verdicts.rs:"));
+    assert!(text.starts_with(&format!("this is the smallest case that fails:\n  {FILE}:")));
     assert!(text.ends_with("to repeat it: smallcheck::replay(\"3.2.0.1\", property)"));
     assert_eq!(message(|| replay("3.2.0.1", property)), "message 3");
     replay("3.1.0", property);
@@ -374,7 +370,7 @@ fn mistakes_in_the_test() {
         let found = failed(Check::new().run(mistake).unwrap_err());
         assert!(found.message().contains(text), "{}", found.message());
         assert!(
-            found.message().contains("tests/verdicts.rs:"),
+            found.message().contains(&format!("{FILE}:")),
             "{}",
             found.message()
         );
