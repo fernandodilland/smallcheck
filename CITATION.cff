@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: smallcheck
+abstract: "Tests a property with every case within the limits you set, in parallel, and never passes if any was left out"
+type: software
+authors:
+  - given-names: Fernando
+    family-names: Dilland
+    website: https://fernandodilland.com
+repository-code: https://github.com/fernandodilland/smallcheck
+license: MIT
+version: 1.0.0
+date-released: "2026-12-29"

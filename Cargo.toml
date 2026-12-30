@@ -1,0 +1,25 @@
+[package]
+name = "smallcheck"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Tests a property with every case within the limits you set, in parallel, and never passes if any was left out"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/smallcheck"
+documentation = "https://docs.rs/smallcheck"
+readme = "README.md"
+keywords = ["testing", "exhaustive", "property", "quickcheck", "counterexample"]
+categories = ["development-tools::testing"]
+exclude = [".github/", "docs/"]
+
+[dev-dependencies]
+evenbench = "1"
+proptest = "1"
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
